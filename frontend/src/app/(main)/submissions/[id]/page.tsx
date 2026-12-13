@@ -16,6 +16,7 @@ import {
   sanitizeFilename,
 } from "@/lib/download";
 import { Badge } from "@/components/ui/badge";
+import { Markdown } from "@/components/markdown";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -269,9 +270,10 @@ export default function SubmissionDetailPage() {
             </CardAction>
           </CardHeader>
           <CardContent>
-            <pre className="text-sm bg-muted p-3 rounded whitespace-pre-wrap overflow-auto max-h-64 font-sans">
-              {s.noteSnapshot}
-            </pre>
+            {/* 메모는 마크다운·KaTeX로 렌더링한다(문제 지문과 같은 렌더러). */}
+            <div className="bg-muted p-3 rounded overflow-auto max-h-96">
+              <Markdown>{s.noteSnapshot}</Markdown>
+            </div>
             <p className="text-xs text-muted-foreground mt-2">
               정답 처리된 시점의 사본입니다 — 이후 메모를 고쳐도 이 기록은 그대로 남습니다.
             </p>

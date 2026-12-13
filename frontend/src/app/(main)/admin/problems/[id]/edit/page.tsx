@@ -16,6 +16,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MarkdownEditor } from "@/components/markdown-editor";
+import { EditorialEditor } from "@/components/editorial-editor";
 import { DIFFICULTY_LABEL } from "@/components/status-badge";
 
 const schema = z.object({
@@ -262,6 +263,11 @@ export default function EditProblemPage() {
           </Button>
         </div>
       </form>
+
+      {/* 해설은 별도 API로 따로 저장한다 — 위 폼의 "저장"과 무관하다. */}
+      <div className="mt-6">
+        <EditorialEditor problemId={id} />
+      </div>
     </main>
   );
 }

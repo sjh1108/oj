@@ -6,6 +6,7 @@ import type {
   GenerateTestCaseResponse,
   PageResponse,
   ProblemDetailResponse,
+  ProblemEditorialResponse,
   ProblemListItem,
   ProblemListParams,
   ProblemNoteResponse,
@@ -49,6 +50,15 @@ export const problemsApi = {
     api<ProblemNoteResponse>(`/api/problems/${problemId}/note`, {
       method: "PUT",
       body: { content, isPublic },
+    }),
+  // 문제 해설 — 정답 처리한 사람·관리자만 내용을 받는다.
+  // 저장은 관리자 전용이고 해설만 바꾼다(빈 내용 = 삭제).
+  getEditorial: (problemId: number) =>
+    api<ProblemEditorialResponse>(`/api/problems/${problemId}/editorial`),
+  saveEditorial: (problemId: number, content: string) =>
+    api<ProblemEditorialResponse>(`/api/problems/${problemId}/editorial`, {
+      method: "PUT",
+      body: { content },
     }),
   detail: (id: number) =>
     api<ProblemDetailResponse>(`/api/problems/${id}`),
