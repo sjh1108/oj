@@ -2,10 +2,13 @@ package dev.algoj.domain.problem.controller;
 
 import dev.algoj.domain.problem.dto.CreateProblemRequest;
 import dev.algoj.domain.problem.dto.ProblemDetailResponse;
+import dev.algoj.domain.problem.dto.ProblemEditorialResponse;
 import dev.algoj.domain.problem.dto.ProblemListResponse;
 import dev.algoj.domain.problem.dto.ProblemSearchCondition;
+import dev.algoj.domain.problem.dto.UpdateProblemEditorialRequest;
 import dev.algoj.domain.problem.dto.UpdateProblemRequest;
 import dev.algoj.domain.problem.entity.Problem;
+import dev.algoj.domain.problem.service.ProblemEditorialService;
 import dev.algoj.domain.problem.service.ProblemService;
 import dev.algoj.domain.submission.dto.SubmissionResponse;
 import dev.algoj.domain.submission.service.JudgeQueueProducer;
@@ -33,6 +36,7 @@ import java.util.Map;
 public class ProblemController {
 
     private final ProblemService problemService;
+    private final ProblemEditorialService problemEditorialService;
     private final SubmissionService submissionService;
     private final JudgeQueueProducer judgeQueueProducer;
 
@@ -85,6 +89,23 @@ public class ProblemController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         problemService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    /** 해설 — 정답 처리한 사람·관리자만 내용을 받는다. */
+    @GetMapping("/{id}/editorial")
+    public ResponseEntity<ProblemEditorialResponse> editorial(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        return ResponseEntity.ok(problemEditorialService.get(id, principal));
+    }
+
+    /** 해설만 바꾼다(빈 내용 = 삭제). 문제의 다른 필드는 그대로 둔다. */
+    @PutMapping("/{id}/editorial")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ProblemEditorialResponse> updateEditorial(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateProblemEditorialRequest request) {
+        return ResponseEntity.ok(problemEditorialService.update(id, request));
     }
 
     @GetMapping("/{id}/solutions")

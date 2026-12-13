@@ -43,6 +43,12 @@ public class Problem {
     @Column(columnDefinition = "TEXT")
     private String outputDescription;
 
+    // 해설. 정답 처리한 사람·관리자에게만 내려간다(ProblemEditorialService) —
+    // ProblemDetailResponse에는 절대 싣지 않는다.
+    @Lob
+    @Column(columnDefinition = "TEXT")
+    private String editorial;
+
     @Column(nullable = false)
     private Integer timeLimit;
 
@@ -144,6 +150,12 @@ public class Problem {
             this.tags.addAll(tags);
         }
         this.isPublic = isPublic;
+    }
+
+    /** 빈 값(null·공백)은 해설 삭제로 본다. */
+    public void updateEditorial(String editorial) {
+        String trimmed = editorial == null ? "" : editorial.strip();
+        this.editorial = trimmed.isEmpty() ? null : trimmed;
     }
 
     /** Test cases eligible for judging/serving — excludes drafts still being chunk-uploaded. */

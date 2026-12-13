@@ -42,6 +42,7 @@ import { downloadTextFile, sanitizeFilename } from "@/lib/download";
 import { buildProblemMarkdown } from "@/lib/problem-file";
 import { CodeEditor } from "@/components/code-editor";
 import { MemoPanel } from "@/components/memo-panel";
+import { EditorialSection } from "@/components/editorial-section";
 import {
   EDITOR_FONT_OPTIONS,
   clampFontSize,
@@ -1051,7 +1052,10 @@ export default function ProblemDetailPage() {
         </section>
   );
 
+  // 해설(있을 때만)을 풀이 목록 바로 위에 둔다 — 열람 조건이 같다.
   const solutionsSection = (
+    <>
+      <EditorialSection problemId={p.id} />
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">다른 사람 풀이</h2>
         {solutionsLocked && (
@@ -1121,6 +1125,7 @@ export default function ProblemDetailPage() {
           </Card>
         )}
       </section>
+    </>
   );
 
   return (

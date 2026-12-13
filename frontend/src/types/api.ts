@@ -244,6 +244,14 @@ export interface ProblemNoteResponse {
   updatedAt: string | null;
 }
 
+// 문제 해설. 정답 처리한 사람·관리자만 content를 받는다.
+// 안 푼 사람에게는 exists(있는지)와 locked만 온다.
+export interface ProblemEditorialResponse {
+  exists: boolean;
+  locked: boolean;
+  content: string | null;
+}
+
 export interface VisibilityRequest {
   isPublic: boolean;
 }
